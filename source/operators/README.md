@@ -24,7 +24,7 @@ The established operators are in this repository. Newer operators are developed 
 | [TMFOP006 Event Management](./TMFOP006-Event-Management/README.md) | Governs how ODA Components publish and subscribe to business events across the enterprise. | Experimental | Developed in [tmforum-oda/TMFOP006-Event-Management](https://github.com/tmforum-oda/TMFOP006-Event-Management), which has a reference component (TrapReceiver) that publishes TMF642 alarm events on Kafka |
 | [TMFOP007 Secrets Management](./TMFOP007-Secrets-Management/README.md) | Provides secrets management for ODA Components by integrating with an external secrets vault. | Available | HashiCorp Vault (installed with the Canvas) |
 | [TMFOP008 OAuth2 Config](./TMFOP008-OAuth2-Config/README.md) | Enforces token-based authentication at the service mesh level for traffic between components. | Prototype | Envoy filter for Istio (in `charts/experimental`; a reference, not for production use) |
-| [TMFOP009 Model-as-a-Service](./TMFOP009-Model-as-a-Service/README.md) | Automates governed access to AI models through a model gateway, following responsible AI patterns. | Experimental | Developed in its own repository (not public yet). See [AI-Native Canvas design](../../AI-Native-Canvas-design.md). |
+| [TMFOP009 Model-as-a-Service](./TMFOP009-Model-as-a-Service/README.md) | Automates governed access to AI models through a model gateway, following responsible AI patterns. | Experimental | [LiteLLM](./TMFOP009-Model-as-a-Service/litellm/README.md), optionally installed with the Canvas chart. See [AI-Native Canvas design](../../AI-Native-Canvas-design.md). |
 | [TMFOP010 Disruption Budget Management](./TMFOP010-Disruption-Budget-Management/README.md) | Protects ODA Component availability during planned maintenance, upgrades and cluster operations. | Available | PDB Management operator (installed with the Canvas) |
 | [TMFOP011 Carbon Management](./TMFOP011-Carbon-Management/README.md) | Measures energy and carbon use by components, and scales carbon-aware workloads with the carbon intensity of the grid. | Experimental | Carbon Management operator (separate chart) |
 | TMFOP012 Data Products Lifecycle Management | Lets components discover and use data products (for example Databricks data resources) and manages their lifecycle. | Experimental | Developed in its own repository (not public yet) |
@@ -48,5 +48,4 @@ The Canvas Operators can be created in any language. Some of the reference opera
 ## Operator Container Images
 
 For instructions on how to create the Container Images for the Canvas operators, refer to [Working with Docker images](../../docs/developer/work-with-dockerimages.md).
-
 

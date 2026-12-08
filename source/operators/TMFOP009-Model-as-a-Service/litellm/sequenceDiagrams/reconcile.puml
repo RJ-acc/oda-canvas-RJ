@@ -1,0 +1,14 @@
+@startuml
+actor Administrator
+participant "Kubernetes API" as API
+participant "TMFOP009 LiteLLM operator" as Operator
+participant "LiteLLM proxy + shim" as Gateway
+
+Administrator -> API: Apply ModelGatewayService (v1alpha1)
+API -> Operator: Notify create/update
+Operator -> API: Read provider and observability Secrets
+Operator -> API: Reconcile Postgres and optional Presidio
+Operator -> API: Write model configuration, Deployment and Service
+API -> Gateway: Start or update workload
+Operator -> API: Update ModelGatewayService status
+@enduml

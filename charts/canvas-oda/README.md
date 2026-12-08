@@ -4,6 +4,13 @@
 
 A Helm of helm to orchestrate the ODA installation
 
+## Optional model gateway
+
+The [model-gateway-service chart](../model-gateway-service/README.md) provides the
+TMFOP009 LiteLLM operator. It is disabled by default; enable it with
+`model-gateway-service.enabled: true` and supply the operator image and database
+settings under that values key. Its `v1alpha1` CRD is included in `oda-crds`.
+
 ## Requirements
 
 | Repository | Name | Version |
@@ -17,7 +24,8 @@ A Helm of helm to orchestrate the ODA installation
 | file://../dependentapi-simple-operator | dependentapi-simple-operator | 1.0.1 |
 | file://../identityconfig-operator-keycloak | identityconfig-operator-keycloak | 1.2.3 |
 | file://../kong-gateway | api-operator-kong | 1.0.2 |
-| file://../oda-crds | oda-crds | 1.3.0 |
+| file://../model-gateway-service | model-gateway-service | 0.1.0 |
+| file://../oda-crds | oda-crds | 1.3.6 |
 | file://../oda-webhook | oda-webhook | 1.2.1 |
 | file://../secretsmanagement-operator | secretsmanagement-operator | 1.0.1 |
 | https://charts.bitnami.com/bitnami | keycloak | 13.0.2 |

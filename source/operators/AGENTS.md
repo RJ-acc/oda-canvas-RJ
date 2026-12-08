@@ -17,7 +17,7 @@ subdirectory per implementation.
 | `TMFOP006-Event-Management/` | README only | Event management | Planned |
 | `TMFOP007-Secrets-Management/` | `vault/docker/secretsmanagementOperatorHC.py` (plus a Go sidecar in `vault/sidecar/`) | Secrets management (HashiCorp Vault) | Python/KOPF |
 | `TMFOP008-OAuth2-Config/` | `envoy-filter/docker/src/oauth2EnvoyfilterOperator.py` | OAuth2 configuration through an Envoy filter (prototype) | Python/KOPF |
-| `TMFOP009-Model-as-a-Service/` | README only | Model-as-a-Service | Planned |
+| `TMFOP009-Model-as-a-Service/` | `litellm/docker/src/main.py` | LiteLLM ModelGatewayService reconciliation (`v1alpha1`) | Python/KOPF |
 | `TMFOP010-Disruption-Budget-Management/` | `pdb-management/` | Pod Disruption Budget management | **Go/kubebuilder** |
 | `TMFOP011-Carbon-Management/` | `carbon-management/src/main.py` | Carbon-aware scaling (KEDA) | Python |
 

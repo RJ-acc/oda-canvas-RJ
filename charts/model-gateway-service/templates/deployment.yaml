@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "model-gateway-service.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "model-gateway-service.labels" . | nindent 4 }}
+    oda.tmforum.org/operator: "true"
+    oda.tmforum.org/operatorName: model-gateway-service
+    oda.tmforum.org/operatorId: TMFOP009
+  annotations:
+    oda.tmforum.org/operatorContainer: operator
+spec:
+  replicas: {{ .Values.aiGatewayOperator.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "model-gateway-service.fullname" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "model-gateway-service.fullname" . }}
+    spec:
+      serviceAccountName: {{ include "model-gateway-service.fullname" . }}
+      {{- if .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+{{ toYaml .Values.global.imagePullSecrets | indent 8 }}
+      {{- end }}
+      containers:
+        - name: operator
+          image: {{ include "model-gateway-service.operatorImage" . | quote }}
+          imagePullPolicy: {{ .Values.aiGatewayOperator.image.pullPolicy }}
+          # Note: AI_GATEWAY_NAME, SECRET_NAME, CONFIG_NAME are derived from
+          # the CR's metadata.name at runtime — no static env vars needed.
+          env:
+            # Postgres storage & credentials (names are derived from CR at runtime)
+            - name: POSTGRES_STORAGE_GI
+              value: "{{ .Values.constants.postgres.storageGi }}"
+            - name: POSTGRES_STORAGE_CLASS
+              value: "{{ .Values.constants.postgres.storageClass }}"
+            - name: POSTGRES_USER_DEFAULT
+              value: "{{ .Values.constants.postgres.user }}"
+            - name: POSTGRES_PASS_DEFAULT
+              value: "{{ .Values.constants.postgres.password }}"
+            - name: POSTGRES_DB_DEFAULT
+              value: "{{ .Values.constants.postgres.database }}"
+
+            # Presidio names
+            - name: PRESIDIO_ANALYZER_NAME
+              value: "{{ .Values.constants.presidio.analyzerName }}"
+            - name: PRESIDIO_ANONYMIZER_NAME
+              value: "{{ .Values.constants.presidio.anonymizerName }}"
+
+            # Presidio resources 
+            - name: PRESIDIO_ANALYZER_RESOURCES
+              value: {{ .Values.presidio.analyzerResources | default dict | toJson | quote }}
+            - name: PRESIDIO_ANONYMIZER_RESOURCES
+              value: {{ .Values.presidio.anonymizerResources | default dict | toJson | quote }}
+
+            # Images
+            - name: AI_GATEWAY_IMAGE_REPO
+              value: {{ include "model-gateway-service.imageRepository" (dict "root" . "repository" .Values.aiGateway.image.repository) | quote }}
+            - name: AI_GATEWAY_IMAGE_TAG
+              value: "{{ .Values.aiGateway.image.tag }}"
+            - name: AI_GATEWAY_IMAGE_PULL_POLICY
+              value: "{{ .Values.aiGateway.image.pullPolicy }}"
+
+            - name: SHIM_PROXY_IMAGE_REPO
+              value: {{ include "model-gateway-service.imageRepository" (dict "root" . "repository" .Values.shimProxy.image.repository) | quote }}
+            - name: SHIM_PROXY_IMAGE_TAG
+              value: "{{ .Values.shimProxy.image.tag }}"
+            - name: SHIM_PROXY_IMAGE_PULL_POLICY
+              value: "{{ .Values.shimProxy.image.pullPolicy }}"
+            - name: SHIM_PROXY_PORT
+              value: "{{ .Values.shimProxy.port }}"
+            - name: SHIM_PROXY_CONFIG_MAP_NAME
+              value: "{{ .Values.shimProxy.configMapName }}"
+            - name: SHIM_PROXY_RESOURCES
+              value: {{ .Values.shimProxy.resources | default dict | toJson | quote }}
+
+            - name: METRICS_EXPORTER_IMAGE_REPO
+              value: {{ include "model-gateway-service.imageRepository" (dict "root" . "repository" .Values.metricsExporter.image.repository) | quote }}
+            - name: METRICS_EXPORTER_IMAGE_TAG
+              value: "{{ .Values.metricsExporter.image.tag }}"
+            - name: METRICS_EXPORTER_IMAGE_PULL_POLICY
+              value: "{{ .Values.metricsExporter.image.pullPolicy }}"
+
+            - name: POSTGRES_IMAGE_REPO
+              value: {{ include "model-gateway-service.imageRepository" (dict "root" . "repository" .Values.postgres.image.repository) | quote }}
+            - name: POSTGRES_IMAGE_TAG
+              value: "{{ .Values.postgres.image.tag }}"
+            - name: POSTGRES_IMAGE_PULL_POLICY
+              value: "{{ .Values.postgres.image.pullPolicy }}"
+
+            - name: PRESIDIO_ANALYZER_IMAGE_REPO
+              value: {{ include "model-gateway-service.imageRepository" (dict "root" . "repository" .Values.presidio.analyzerImage.repository) | quote }}
+            - name: PRESIDIO_ANALYZER_IMAGE_TAG
+              value: "{{ .Values.presidio.analyzerImage.tag }}"
+            - name: PRESIDIO_ANALYZER_IMAGE_PULL_POLICY
+              value: "{{ .Values.presidio.analyzerImage.pullPolicy }}"
+
+            - name: PRESIDIO_ANONYMIZER_IMAGE_REPO
+              value: {{ include "model-gateway-service.imageRepository" (dict "root" . "repository" .Values.presidio.anonymizerImage.repository) | quote }}
+            - name: PRESIDIO_ANONYMIZER_IMAGE_TAG
+              value: "{{ .Values.presidio.anonymizerImage.tag }}"
+            - name: PRESIDIO_ANONYMIZER_IMAGE_PULL_POLICY
+              value: "{{ .Values.presidio.anonymizerImage.pullPolicy }}"
+
+            # CPU/mem Resources for AI gateway / metrics exporter
+            - name: AI_GATEWAY_RESOURCES
+              value: {{ .Values.aiGateway.resources | default dict | toJson | quote }}
+            - name: METRICS_EXPORTER_RESOURCES
+              value: {{ .Values.metricsExporter.resources | default dict | toJson | quote }}

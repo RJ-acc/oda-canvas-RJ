@@ -4,6 +4,11 @@
   # Default values for cert-manager-init.
   # This is a YAML-formatted file.
   # Declare variables to be passed into your templates.
+# Optional TMFOP009 gateway operator. Configure its image and database settings
+# under this key before enabling it; see ../model-gateway-service/README.md.
+model-gateway-service:
+  enabled: false
+
 global:
   image:
     # docker registry to pull images from, e.g. "myreg.io/" (include the trailing slash)

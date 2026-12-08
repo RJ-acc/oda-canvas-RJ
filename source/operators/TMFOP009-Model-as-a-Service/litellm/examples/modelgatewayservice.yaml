@@ -1,0 +1,26 @@
+apiVersion: oda.tmforum.org/v1alpha1
+kind: ModelGatewayService
+metadata:
+  name: demo-modelgatewayservice
+spec:
+  environmentalFunction:
+    type: conversation
+    businessContext: Example assistant
+  gateway:
+    deploymentStrategy: shared
+  dependentAIModels:
+    - name: gpt-4o
+      provider: openai
+      version: "example"
+      priority: 1
+      modality: text
+      auth:
+        method: apiKey
+        secretRefs:
+          - name: ai-provider-keys
+            key: openai_api_key
+  jwtAuth:
+    enabled: false
+  guardrails:
+    definitions: []
+  trafficSplitStrategy: priority
